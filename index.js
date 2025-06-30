@@ -30,7 +30,7 @@ async function getSalesforceToken() {
         })
     });
     const data = await response.json();
-    console.log("Token received");
+    //console.log("Token received");
     accessToken = data.access_token;
     return accessToken;
 }
@@ -82,6 +82,7 @@ app.post('/message', async (req, res) => {
             body: JSON.stringify({ "message": { "sequenceId": messageSequence, "type": "Text", "text": userMessage } })
         });
         const data = await response.json();
+        console.log(data.messages[0].message);
         res.json({ response: data.messages[0].message });
         messageSequence++;
     } catch (error) {

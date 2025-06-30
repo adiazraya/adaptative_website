@@ -36,36 +36,42 @@
       width: 75%;
     }
 
-    .conversation-container {
-      width: 25%;
-      max-width: 400px;
-      height: 100%;
-      position: absolute;
-      top: 0;
-      right: 0;
-      background-color: #e9ebee;
-      border-left: 1px solid #cfd3d7;
-      padding: 1.5rem;
+    .agent-panel {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      box-shadow: -4px 0 15px rgba(0,0,0,0.1);
+      position: fixed;
+      right: 0;
+      top: 0;
+      width: 25vw;
+      height: 100vh;
+      background-color: #fff;
+      border-left: 1px solid #ddd;
+      box-shadow: -4px 0 12px rgba(0, 0, 0, 0.15);
       transform: translateX(100%);
       transition: transform 0.4s ease;
-      z-index: 1000;
+      z-index: 9999;
     }
 
-    .conversation-container.active {
+    .agent-panel.active {
       transform: translateX(0);
     }
 
-    .conversation-container .msg {
+    .agent-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      scroll-behavior: smooth;
+    }
+
+    .msg {
       max-width: 90%;
-      padding: 1rem 1.5rem;
-      margin: 0.5rem 0;
+      padding: 12px 16px;
+      margin: 8px 0;
       border-radius: 12px;
-      line-height: 1.6;
-      font-size: 0.95rem;
+      line-height: 1.5;
+      font-size: 14px;
       animation: fadeIn 0.3s ease;
     }
 
@@ -78,42 +84,98 @@
 
     .agent-msg {
       align-self: flex-start;
-      background-color: #d7f0f6;
+      background-color: #f0f8ff;
       border-left: 3px solid #00bcd4;
+      color: #333;
     }
 
-    .input-area {
+    .typing-indicator {
+      align-self: flex-start;
+      background-color: #f0f8ff;
+      border-left: 3px solid #00bcd4;
+      padding: 16px 20px;
+      margin: 8px 0;
+      border-radius: 12px;
       display: flex;
-      gap: 1rem;
-      margin-top: 1rem;
-      background-color: #e9ebee;
+      align-items: center;
+      gap: 8px;
+      animation: fadeIn 0.3s ease;
     }
 
-    .input-area input {
+    .typing-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background-color: #00bcd4;
+      animation: typingBounce 1.4s infinite ease-in-out;
+    }
+
+    .typing-dot:nth-child(1) { animation-delay: 0s; }
+    .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+    .typing-text {
+      color: #666;
+      font-size: 13px;
+      font-style: italic;
+    }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% {
+        transform: translateY(0);
+        opacity: 0.4;
+      }
+      30% {
+        transform: translateY(-10px);
+        opacity: 1;
+      }
+    }
+
+    .agent-input {
+      display: flex;
+      border-top: 1px solid #ccc;
+      padding: 12px;
+      background-color: #f9f9f9;
+      gap: 8px;
+    }
+
+    .agent-input input {
       flex: 1;
-      padding: 0.75rem 1rem;
+      padding: 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
       border-radius: 6px;
-      background-color: #ffffff;
-      border: 1px solid #bbb;
-      color: #111;
-      font-size: 1rem;
+      outline: none;
     }
 
-    .input-area button {
-      background: linear-gradient(135deg, #00bcd4, #3dffdb);
-      color: black;
+    .agent-input input:focus {
+      border-color: #00bcd4;
+    }
+
+    .agent-input button {
+      padding: 12px 20px;
+      background-color: #00bcd4;
+      color: white;
       border: none;
-      padding: 0.75rem 1.25rem;
-      font-weight: bold;
       border-radius: 6px;
       cursor: pointer;
-      transition: background 0.3s ease;
+      font-weight: 500;
+      transition: background-color 0.2s ease;
+    }
+
+    .agent-input button:hover {
+      background-color: #0097a7;
     }
 
     .toggle-agent-button {
       position: fixed;
-      bottom: 1.5rem;
-      right: 1.5rem;
+      bottom: 24px;
+      right: 24px;
       width: 56px;
       height: 56px;
       border-radius: 50%;
@@ -122,43 +184,97 @@
       font-size: 24px;
       border: none;
       cursor: pointer;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      z-index: 1001;
-      transition: transform 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+      z-index: 10000;
+      transition: all 0.4s ease;
     }
 
     .toggle-agent-button:hover {
       transform: scale(1.1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.3);
     }
 
-    .highlight-frame {
+    .agent-open .toggle-agent-button {
+      right: calc(25vw + 24px);
+    }
+
+    /* Estilos para web curation */
+    .curation-highlight {
       position: absolute;
-      border: 3px dashed #00bcd4;
-      border-radius: 10px;
-      animation: pulse 2s infinite;
+      border: 3px solid #00bcd4;
+      border-radius: 8px;
+      background: rgba(0, 188, 212, 0.1);
+      animation: highlightPulse 2s infinite;
       pointer-events: none;
+      z-index: 1000;
     }
 
-    @keyframes pulse {
-      0% { box-shadow: 0 0 0px #00bcd4; }
-      50% { box-shadow: 0 0 25px #00bcd4; }
-      100% { box-shadow: 0 0 0px #00bcd4; }
+    .curation-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .curation-overlay.active {
+      opacity: 1;
+    }
+
+    .curation-tooltip {
+      position: absolute;
+      background: #333;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      white-space: nowrap;
+      z-index: 1001;
+      opacity: 0;
+      animation: tooltipFadeIn 0.5s ease forwards;
+    }
+
+    @keyframes highlightPulse {
+      0%, 100% { box-shadow: 0 0 10px rgba(0, 188, 212, 0.5); }
+      50% { box-shadow: 0 0 20px rgba(0, 188, 212, 0.8); }
+    }
+
+    @keyframes tooltipFadeIn {
+      to { opacity: 1; }
     }
 
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
     }
+
+    @media (max-width: 768px) {
+      .agent-panel {
+        width: 100vw;
+      }
+      
+      .agent-open .web-preview {
+        width: 0%;
+      }
+
+      .agent-open .toggle-agent-button {
+        right: 24px;
+      }
+    }
   </style>
 </head>
 <body>
-  
   <div class="main-interface" id="mainWrapper">
-    <!-- <iframe id="webFrame" class="web-preview" src="index.html"></iframe> -->
     <iframe id="webFrame" class="web-preview" src="https://arturoaliaga.github.io/telefonica-web-demo/index.html"></iframe>
-    <div class="conversation-container" id="chat">
-      <div id="chatMessages" class="messages-scroll"></div>
-      <div class="input-area">
+    
+    <div id="chat" class="agent-panel">
+      <div id="chatMessages" class="agent-messages"></div>
+      <div class="agent-input">
         <input type="text" id="userInput" placeholder="Escribe tu solicitud...">
         <button onclick="sendMessage()">Enviar</button>
       </div>
@@ -172,45 +288,351 @@
     const input = document.getElementById("userInput");
     const frame = document.getElementById("webFrame");
     const wrapper = document.getElementById("mainWrapper");
+    const messagesContainer = document.getElementById('chatMessages');
+
+    // Sistema de Web Curation
+    class WebCurator {
+      constructor() {
+        this.currentHighlights = [];
+        this.curationActions = new Map();
+        this.setupCurationActions();
+      }
+
+      setupCurationActions() {
+        // Acciones de curación basadas en palabras clave
+        this.curationActions.set('resaltar', (params) => this.highlightSection(params));
+        this.curationActions.set('destacar', (params) => this.highlightSection(params));
+        this.curationActions.set('mostrar', (params) => this.focusSection(params));
+        this.curationActions.set('ocultar', (params) => this.hideSection(params));
+        this.curationActions.set('navegar', (params) => this.navigateToPage(params));
+        this.curationActions.set('personalizar', (params) => this.customizeContent(params));
+        this.curationActions.set('filtrar', (params) => this.filterContent(params));
+      }
+
+      processResponse(agentResponse, userMessage) {
+        // Analizar la respuesta del agente para acciones de curación
+        const actions = this.extractCurationActions(agentResponse, userMessage);
+        actions.forEach(action => this.executeCurationAction(action));
+      }
+
+      extractCurationActions(response, userMessage) {
+        const actions = [];
+        const lowerResponse = response.toLowerCase();
+        const lowerUser = userMessage.toLowerCase();
+
+        // Detectar acciones de navegación
+        if (lowerResponse.includes('navegando') || lowerUser.includes('ir a')) {
+          if (lowerResponse.includes('productos') || lowerUser.includes('productos')) {
+            actions.push({ type: 'navegar', target: 'products' });
+          } else if (lowerResponse.includes('contacto') || lowerUser.includes('contacto')) {
+            actions.push({ type: 'navegar', target: 'contact' });
+          } else if (lowerResponse.includes('inicio') || lowerUser.includes('inicio')) {
+            actions.push({ type: 'navegar', target: 'home' });
+          }
+        }
+
+        // Detectar acciones de resaltado
+        if (lowerUser.includes('resalta') || lowerUser.includes('destaca') || lowerUser.includes('muéstrame')) {
+          actions.push({ 
+            type: 'resaltar', 
+            target: this.identifyTargetElement(lowerUser),
+            message: response 
+          });
+        }
+
+        // Detectar personalización
+        if (lowerUser.includes('personaliza') || lowerUser.includes('adapta') || lowerUser.includes('cambia')) {
+          actions.push({ 
+            type: 'personalizar', 
+            target: this.identifyPersonalizationTarget(lowerUser),
+            message: response 
+          });
+        }
+
+        return actions;
+      }
+
+      identifyTargetElement(text) {
+        if (text.includes('header') || text.includes('cabecera')) return 'header';
+        if (text.includes('menu') || text.includes('navegación')) return 'nav';
+        if (text.includes('contenido') || text.includes('main')) return 'main';
+        if (text.includes('footer') || text.includes('pie')) return 'footer';
+        if (text.includes('botón') || text.includes('button')) return 'button';
+        if (text.includes('formulario') || text.includes('form')) return 'form';
+        return 'main'; // Por defecto
+      }
+
+      identifyPersonalizationTarget(text) {
+        if (text.includes('color') || text.includes('tema')) return 'theme';
+        if (text.includes('tamaño') || text.includes('fuente')) return 'font';
+        if (text.includes('idioma')) return 'language';
+        return 'general';
+      }
+
+      executeCurationAction(action) {
+        const handler = this.curationActions.get(action.type);
+        if (handler) {
+          handler(action);
+        }
+      }
+
+      highlightSection(params) {
+        // Limpiar highlights anteriores
+        this.clearHighlights();
+
+        // Crear highlight visual
+        setTimeout(() => {
+          this.injectHighlightToFrame(params);
+        }, 500);
+      }
+
+      injectHighlightToFrame(params) {
+        try {
+          const frameDoc = frame.contentDocument || frame.contentWindow.document;
+          
+          // Seleccionar elemento a resaltar
+          let targetElement;
+          switch(params.target) {
+            case 'header':
+              targetElement = frameDoc.querySelector('header, .header, nav, .navbar');
+              break;
+            case 'nav':
+              targetElement = frameDoc.querySelector('nav, .navigation, .menu');
+              break;
+            case 'main':
+              targetElement = frameDoc.querySelector('main, .main-content, .content');
+              break;
+            case 'footer':
+              targetElement = frameDoc.querySelector('footer, .footer');
+              break;
+            case 'button':
+              targetElement = frameDoc.querySelector('button, .btn, .button');
+              break;
+            case 'form':
+              targetElement = frameDoc.querySelector('form, .form');
+              break;
+            default:
+              targetElement = frameDoc.querySelector('main, .container, .content') || frameDoc.body.firstElementChild;
+          }
+
+          if (targetElement) {
+            this.createHighlightBox(targetElement, params.message);
+          }
+        } catch (e) {
+          // Fallback para frames externos
+          this.createExternalHighlight(params);
+        }
+      }
+
+      createHighlightBox(element, message) {
+        const rect = element.getBoundingClientRect();
+        const frameRect = frame.getBoundingClientRect();
+        
+        const highlight = document.createElement('div');
+        highlight.className = 'curation-highlight';
+        highlight.style.left = (frameRect.left + rect.left - 5) + 'px';
+        highlight.style.top = (frameRect.top + rect.top - 5) + 'px';
+        highlight.style.width = (rect.width + 10) + 'px';
+        highlight.style.height = (rect.height + 10) + 'px';
+
+        // Tooltip explicativo
+        const tooltip = document.createElement('div');
+        tooltip.className = 'curation-tooltip';
+        tooltip.textContent = message || 'Elemento destacado por el agente';
+        tooltip.style.left = (frameRect.left + rect.left) + 'px';
+        tooltip.style.top = (frameRect.top + rect.top - 30) + 'px';
+
+        document.body.appendChild(highlight);
+        document.body.appendChild(tooltip);
+
+        this.currentHighlights.push(highlight, tooltip);
+
+        // Auto-remover después de 8 segundos
+        setTimeout(() => this.clearHighlights(), 8000);
+      }
+
+      createExternalHighlight(params) {
+        // Para frames externos, crear highlight genérico
+        const highlight = document.createElement('div');
+        highlight.className = 'curation-highlight';
+        highlight.style.left = '20%';
+        highlight.style.top = '20%';
+        highlight.style.width = '60%';
+        highlight.style.height = '300px';
+
+        const tooltip = document.createElement('div');
+        tooltip.className = 'curation-tooltip';
+        tooltip.textContent = params.message || 'Área destacada por el agente';
+        tooltip.style.left = '20%';
+        tooltip.style.top = '15%';
+
+        document.body.appendChild(highlight);
+        document.body.appendChild(tooltip);
+
+        this.currentHighlights.push(highlight, tooltip);
+
+        setTimeout(() => this.clearHighlights(), 6000);
+      }
+
+      navigateToPage(params) {
+        let url = '';
+        switch(params.target) {
+          case 'home':
+            url = 'https://arturoaliaga.github.io/telefonica-web-demo/index.html';
+            break;
+          case 'products':
+            url = 'https://arturoaliaga.github.io/telefonica-web-demo/products.html';
+            break;
+          case 'contact':
+            url = 'https://arturoaliaga.github.io/telefonica-web-demo/contact.html';
+            break;
+        }
+        
+        if (url) {
+          frame.src = url;
+          // Resaltar después de cargar
+          setTimeout(() => {
+            this.highlightSection({ target: 'main', message: 'Página cargada por el agente' });
+          }, 1500);
+        }
+      }
+
+      customizeContent(params) {
+        switch(params.target) {
+          case 'theme':
+            this.changeTheme();
+            break;
+          case 'font':
+            this.changeFontSize();
+            break;
+          default:
+            this.highlightSection({ target: 'main', message: 'Personalización aplicada' });
+        }
+      }
+
+      changeTheme() {
+        // Inyectar CSS personalizado en el frame
+        try {
+          const frameDoc = frame.contentDocument || frame.contentWindow.document;
+          const style = frameDoc.createElement('style');
+          style.textContent = `
+            body { filter: hue-rotate(45deg) !important; }
+            .highlight { background: linear-gradient(45deg, #ff6b6b, #4ecdc4) !important; }
+          `;
+          frameDoc.head.appendChild(style);
+        } catch (e) {
+          console.log('No se puede personalizar frame externo');
+        }
+      }
+
+      clearHighlights() {
+        this.currentHighlights.forEach(element => {
+          if (element && element.parentNode) {
+            element.parentNode.removeChild(element);
+          }
+        });
+        this.currentHighlights = [];
+      }
+
+      focusSection(params) {
+        // Crear overlay oscuro y resaltar sección
+        const overlay = document.createElement('div');
+        overlay.className = 'curation-overlay active';
+        document.body.appendChild(overlay);
+
+        this.highlightSection(params);
+
+        setTimeout(() => {
+          overlay.remove();
+        }, 5000);
+      }
+    }
+
+    // Instancia global del curador
+    const webCurator = new WebCurator();
 
     function toggleAgentPanel() {
       chat.classList.toggle('active');
       wrapper.classList.toggle('agent-open');
-      initAgentforce();
+      
+      // Solo inicializar si el panel se está abriendo
+      if (chat.classList.contains('active')) {
+        initAgentforce();
+      }
     }
 
-    function sendMessage() {
-      const msg = input.value.trim();
-      if (!msg) return;
-
-      appendMessage(msg, 'user');
-      input.value = '';
-      handleAgentCommand(msg.toLowerCase());
-    }
-
-    function appendMessage(content, sender) {
+    function appendMessage(content, sender = 'agent') {
       const div = document.createElement('div');
       div.className = 'msg ' + (sender === 'user' ? 'user-msg' : 'agent-msg');
       div.textContent = sender === 'user' ? content : '🤖 ' + content;
-      chat.insertBefore(div, chat.querySelector('.input-area'));
-      chat.scrollTop = chat.scrollHeight;
+      
+      messagesContainer.appendChild(div);
+      
+      // Auto-scroll hacia el último mensaje
+      setTimeout(() => {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 100);
     }
 
-    function appendMessage(content, sender) {
-      const div = document.createElement('div');
-      div.className = 'msg ' + (sender === 'user' ? 'user-msg' : 'agent-msg');
-      div.textContent = sender === 'user' ? content : '🤖 ' + content;
-      chat.insertBefore(div, chat.querySelector('.input-area'));
-      chat.scrollTop = chat.scrollHeight;
+    function showTypingIndicator() {
+      const typingDiv = document.createElement('div');
+      typingDiv.className = 'typing-indicator';
+      typingDiv.id = 'typing-indicator';
+      
+      const robotIcon = document.createElement('span');
+      robotIcon.textContent = '🤖';
+      
+      const typingText = document.createElement('span');
+      typingText.className = 'typing-text';
+      typingText.textContent = 'Agentforce está pensando';
+      
+      const dotsContainer = document.createElement('div');
+      dotsContainer.className = 'typing-dots';
+      
+      for (let i = 0; i < 3; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'typing-dot';
+        dotsContainer.appendChild(dot);
+      }
+      
+      typingDiv.appendChild(robotIcon);
+      typingDiv.appendChild(typingText);
+      typingDiv.appendChild(dotsContainer);
+      
+      messagesContainer.appendChild(typingDiv);
+      
+      // Auto-scroll hacia el indicador
+      setTimeout(() => {
+        messagesContainer.scrollTop = messagesContainer.scrollHeight;
+      }, 100);
+      
+      return typingDiv;
+    }
+
+    function hideTypingIndicator() {
+      const typingIndicator = document.getElementById('typing-indicator');
+      if (typingIndicator) {
+        typingIndicator.remove();
+      }
     }
 
     async function initAgentforce() {
+      const typingIndicator = showTypingIndicator();
+      
       try {
         const res = await fetch('/init');
         const data = await res.json();
-        appendMessage(data.message || "Hola, soy tu agente inteligente.");
+        
+        setTimeout(() => {
+          hideTypingIndicator();
+          appendMessage(data.message || 'Agente Agentforce conectado y listo para ayudarte.');
+        }, 800);
+        
       } catch (e) {
-        appendMessage("Error al iniciar sesión con el agente.", 'agent');
+        setTimeout(() => {
+          hideTypingIndicator();
+          appendMessage("Agente conectado en modo demo. ¡Pregúntame sobre navegación, resaltado o personalización!");
+        }, 600);
       }
     }
 
@@ -218,8 +640,12 @@
       const msg = input.value.trim();
       if (!msg) return;
 
+      // Añadir mensaje del usuario
       appendMessage(msg, 'user');
       input.value = '';
+
+      // Mostrar indicador de escritura
+      const typingIndicator = showTypingIndicator();
 
       try {
         const res = await fetch('/message', {
@@ -228,13 +654,66 @@
           body: JSON.stringify({ message: msg })
         });
         const data = await res.json();
-        appendMessage(data.response || '...');
+        
+        const response = data.response || handleLocalCommand(msg);
+        hideTypingIndicator();
+        appendMessage(response);
+        
+        // Procesar respuesta para web curation
+        webCurator.processResponse(response, msg);
+
+        // Simular un pequeño retraso mínimo para mostrar la animación
+        /*const minDelay = 60000; // 60 segundo mínimo
+        const startTime = Date.now();
+        
+        setTimeout(() => {
+          hideTypingIndicator();
+          const response = data.response || handleLocalCommand(msg);
+          appendMessage(response);
+          
+          // Procesar respuesta para web curation
+          webCurator.processResponse(response, msg);
+          
+        }, Math.max(0, minDelay - (Date.now() - startTime)));
+        */
       } catch (e) {
-        appendMessage("Error al enviar mensaje al agente.", 'agent');
+        // Fallback a comandos locales si no hay servidor
+        const minDelay = 800; // Delay más corto para respuestas locales
+        const startTime = Date.now();
+        
+        setTimeout(() => {
+          hideTypingIndicator();
+          const response = handleLocalCommand(msg);
+          appendMessage(response);
+          
+          // Procesar respuesta para web curation
+          webCurator.processResponse(response, msg);
+          
+        }, Math.max(0, minDelay - (Date.now() - startTime)));
       }
     }
 
-    // Auto-scroll + enter key
+    function handleLocalCommand(text) {
+      const lowerText = text.toLowerCase();
+      
+      if (lowerText.includes("inicio") || lowerText.includes("home")) {
+        return "Navegando a la página de inicio...";
+      } else if (lowerText.includes("productos") || lowerText.includes("product")) {
+        return "Mostrando la sección de productos...";
+      } else if (lowerText.includes("contacto") || lowerText.includes("contact")) {
+        return "Accediendo a la información de contacto...";
+      } else if (lowerText.includes("resalta") || lowerText.includes("destaca") || lowerText.includes("muéstrame")) {
+        return "Resaltando la sección solicitada en la página...";
+      } else if (lowerText.includes("personaliza") || lowerText.includes("cambia color") || lowerText.includes("tema")) {
+        return "Aplicando personalización visual a la página...";
+      } else if (lowerText.includes("ayuda") || lowerText.includes("help")) {
+        return "Puedo ayudarte a navegar y personalizar la web. Prueba: 'resalta el menú', 'ir a productos', 'personaliza el tema' o 'muéstrame el contacto'.";
+      } else {
+        return "Entiendo tu solicitud. ¿En qué más puedo ayudarte? Puedo navegar, resaltar elementos y personalizar la experiencia.";
+      }
+    }
+
+    // Enviar mensaje con Enter
     input.addEventListener("keypress", function (e) {
       if (e.key === "Enter") {
         e.preventDefault();
@@ -242,36 +721,18 @@
       }
     });
 
-    function handleAgentCommand(text) {
-      if (text.includes("inicio")) {
-        appendMessage("Cargando página de inicio...", 'agent');
-        frame.src = "https://arturoaliaga.github.io/telefonica-web-demo/index.html";
-      } else if (text.includes("productos")) {
-        appendMessage("Navegando a la sección de productos...", 'agent');
-        frame.src = "https://arturoaliaga.github.io/telefonica-web-demo/products.html";
-      } else if (text.includes("contacto")) {
-        appendMessage("Llevándote a la sección de contacto...", 'agent');
-        frame.src = "https://arturoaliaga.github.io/telefonica-web-demo/contact.html";
-      } else if (text.includes("resalta") || text.includes("importante")) {
-        appendMessage("Resaltando sección clave de la página...", 'agent');
-        injectHighlightBox();
-      } else {
-        appendMessage("Estoy procesando tu solicitud...", 'agent');
-      }
-    }
+    // Enfocar input cuando se abre el panel
+    const observer = new MutationObserver(function(mutations) {
+      mutations.forEach(function(mutation) {
+        if (mutation.attributeName === 'class') {
+          if (chat.classList.contains('active')) {
+            setTimeout(() => input.focus(), 400);
+          }
+        }
+      });
+    });
 
-    function injectHighlightBox() {
-      const overlay = document.createElement('div');
-      overlay.className = 'highlight-frame';
-      overlay.style.top = '25%';
-      overlay.style.left = '10%';
-      overlay.style.width = '300px';
-      overlay.style.height = '200px';
-      document.body.appendChild(overlay);
-      setTimeout(() => document.body.removeChild(overlay), 5000);
-    }
+    observer.observe(chat, { attributes: true });
   </script>
-
-  
 </body>
 </html>
