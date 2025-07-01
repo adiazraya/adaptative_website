@@ -695,18 +695,25 @@
 
     function handleLocalCommand(text) {
       const lowerText = text.toLowerCase();
+      var iframe = document.getElementById("webFrame");
       
       if (lowerText.includes("inicio") || lowerText.includes("home")) {
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/index.html";
         return "Navegando a la página de inicio...";
-      } else if (lowerText.includes("productos") || lowerText.includes("product")) {
-        return "Mostrando la sección de productos...";
-      } else if (lowerText.includes("contacto") || lowerText.includes("contact")) {
-        return "Accediendo a la información de contacto...";
-      } else if (lowerText.includes("resalta") || lowerText.includes("destaca") || lowerText.includes("muéstrame")) {
-        return "Resaltando la sección solicitada en la página...";
-      } else if (lowerText.includes("personaliza") || lowerText.includes("cambia color") || lowerText.includes("tema")) {
-        return "Aplicando personalización visual a la página...";
+      } else if (lowerText.includes("fibra") || lowerText.includes("internet")) {
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/fibra-movil.html";
+        return "\nMostrando la sección de fibra ópica...";
+      } else if (lowerText.includes("televisio") || lowerText.includes("tele")) {
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/television.html";
+        return "\nAccediendo a la información de nuestras ofertas de Televisión...";
+      } else if (lowerText.includes("smart") || lowerText.includes("inteligente") || lowerText.includes("hogar")) {
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/smart-home.html";
+        return "\nResaltando la sección solicitada en la página...";
+      } else if (lowerText.includes("ciber") || lowerText.includes("seguridad")) {
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/ciberseguridad.html";
+        return "\nAplicando personalización visual a la página...";
       } else if (lowerText.includes("ayuda") || lowerText.includes("help")) {
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/smart-home.html";
         return "Puedo ayudarte a navegar y personalizar la web. Prueba: 'resalta el menú', 'ir a productos', 'personaliza el tema' o 'muéstrame el contacto'.";
       } else {
         return "Entiendo tu solicitud. ¿En qué más puedo ayudarte? Puedo navegar, resaltar elementos y personalizar la experiencia.";
