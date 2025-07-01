@@ -696,17 +696,21 @@
     function handleLocalCommand(text) {
       const lowerText = text.toLowerCase();
       var iframe = document.getElementById("webFrame");
-      
+      console.log(iframe);
       if (lowerText.includes("inicio") || lowerText.includes("home")) {
+        console.log("inicio");
         iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/index.html";
         return "Navegando a la página de inicio...";
       } else if (lowerText.includes("fibra") || lowerText.includes("internet")) {
+        console.log("fibra");
         iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/fibra-movil.html";
         return "\nMostrando la sección de fibra ópica...";
       } else if (lowerText.includes("televisio") || lowerText.includes("tele")) {
+        console.log("tele");
         iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/television.html";
         return "\nAccediendo a la información de nuestras ofertas de Televisión...";
       } else if (lowerText.includes("smart") || lowerText.includes("inteligente") || lowerText.includes("hogar")) {
+        console.log("smart");
         iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/smart-home.html";
         return "\nResaltando la sección solicitada en la página...";
       } else if (lowerText.includes("ciber") || lowerText.includes("seguridad")) {
