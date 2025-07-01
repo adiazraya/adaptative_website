@@ -656,7 +656,9 @@
         });
         const data = await res.json();
         
-        const response = data.response || handleLocalCommand(msg);
+        const response = data.response;
+        const handleMessage = handleLocalCommand(msg);
+        console.log("Curation:: Respuesta del servidor:", handleMessage);
         hideTypingIndicator();
         appendMessage(response);
         
