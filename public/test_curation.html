@@ -702,17 +702,17 @@
       var iframe = document.getElementById("webFrame");
       console.log("curation " + iframe);
       if (lowerText.includes("inicio") || lowerText.includes("home")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/index.html";
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/index.html?utm_campaign=curation";
         return "Volviendo a la página de inicio...";
       } else if (lowerText.includes("fibra") || lowerText.includes("internet")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/fibra-movil.html";
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/fibra-movil.html?utm_campaign=curation";
         return "\nTe llevo a la sección de fibra ópica...";
       } else if (lowerText.includes("televisio") || lowerText.includes("tele")) {
         //iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/television.html";
         iframe.src="television.html";
         return "\nAccediendo a la información de nuestras ofertas de Televisión...";
       } else if (lowerText.includes("smart") || lowerText.includes("inteligente") || lowerText.includes("hogar")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/smart-home.html";
+        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/smart-home.html?utm_campaign=curation";
         return "\nTe llego a la sección de Smart Home...";
       } else if (lowerText.includes("ciber") || lowerText.includes("seguridad")) {
         iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/ciberseguridad.html";
