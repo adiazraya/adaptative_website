@@ -739,24 +739,60 @@ document.addEventListener('DOMContentLoaded', function () {
 </script>
 
 <script type='text/javascript'>
-	function initEmbeddedMessaging() {
-		try {
-			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+    <script type='text/javascript'>
+        function initEmbeddedMessaging() {
+            try {
+                embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+    
+                embeddedservice_bootstrap.init(
+                    '00DHu00000ysznQ',
+                    'SDO_Messaging_for_Web',
+                    'https://storm-a3bbf320cc2069.my.site.com/ESWSDOMessagingforWeb1772422140181',
+                    {
+                        scrt2URL: 'https://storm-a3bbf320cc2069.my.salesforce-scrt.com'
+                    }
+                );
+            } catch (err) {
+                console.error('Error loading Embedded Messaging: ', err);
+            }
+        };
 
-			embeddedservice_bootstrap.init(
-				'00DHu00000ysznQ',
-				'SDO_Messaging_for_Web',
-				'https://storm-a3bbf320cc2069.my.site.com/ESWSDOMessagingforWeb1772422140181',
-				{
-					scrt2URL: 'https://storm-a3bbf320cc2069.my.salesforce-scrt.com'
-				}
-			);
-		} catch (err) {
-			console.error('Error loading Embedded Messaging: ', err);
-		}
-	};
-</script>
-<script type='text/javascript' src='https://storm-a3bbf320cc2069.my.site.com/ESWSDOMessagingforWeb1772422140181/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
+        window.addEventListener("onEmbeddedMessagingReady", () => {
+            const chatIndividualId = SalesforceInteractions.getAnonymousId();
+            embeddedservice_bootstrap.prechatAPI.setHiddenPrechatFields({
+                "Individual_Id": chatIndividualId
+            });
+            console.log('onEmbeddedMessagingReady se ha disparado correctamente', chatIndividualId);  
+        });
+        function addMiawEventListeners(eventListenerName, interactionName, eventType, attributes) {
+            window.addEventListener(eventListenerName, (event) => {
+                SalesforceInteractions.sendEvent({
+                    interaction: {
+                        name: interactionName,
+                        eventType: eventType,
+                        attributes: attributes
+                    }
+                })
+            })
+        }
+        
+        var attributes = {
+            embeddedServiceDeployment: 'ESWSDOMessagingforWeb1772422140181',
+            conversationId: event.detail.conversationId
+        }
+        console.log('attributes se ha disparado correctamente', attributes);
+        
+        addMiawEventListeners('onEmbeddedMessagingButtonClicked', 'agent-click', 'agentEngagement', attributes)
+        addMiawEventListeners('onEmbeddedMessagingConversationStarted', 'agent-conversation-started', 'agentEngagement', attributes)
+        addMiawEventListeners('onEmbeddedMessagingConversationClosed', 'agent-conversation-closed', 'agentEngagement', attributes)
+        addMiawEventListeners('onEmbeddedMessagingReady', 'agent-ready', 'agentEngagement', attributes)
+        addMiawEventListeners('onEmbeddedMessageSent', 'agent-message-sent', 'agentEngagement', attributes)
+        addMiawEventListeners('onEmbeddedMessageClick', 'agent-message-click', 'agentEngagement', attributes)
+        console.log('addMiawEventListeners se ha disparado correctamente');
+        
+    </script>
+    <script type='text/javascript' src='https://storm-a3bbf320cc2069.my.site.com/ESWSDOMessagingforWeb1772422140181/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
 
 </body>
 </html>
