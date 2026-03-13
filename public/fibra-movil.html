@@ -347,6 +347,7 @@
     </style>
 
     <script>
+        /*
     (function() { // Script Salesforce existente
         'use strict';
         var sc = document.createElement("script");
@@ -355,7 +356,17 @@
          if (!document.querySelector('script[src="' + sc.getAttribute('src') + '"]')) {
             document.head.appendChild(sc);
         }
-    })();
+    })();*/
+
+(function() {
+    "use strict";
+    var sc = document.createElement("script");
+    sc.setAttribute("src", "https://cdn.c360a.salesforce.com/beacon/c360a/1afa0467-81ad-480d-a796-6de294a810eb/scripts/c360a.min.js");
+    sc.setAttribute("type", "text/javascript");
+    if (!document.querySelector('script[src="https://cdn.c360a.salesforce.com/beacon/c360a/1afa0467-81ad-480d-a796-6de294a810eb/scripts/c360a.min.js"]')) {
+        document.head.appendChild(sc);
+    }
+})();
     </script>
 
 </head>
