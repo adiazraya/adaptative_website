@@ -371,7 +371,7 @@
 
 </head>
 <body>
-
+    text
     <div class="header-top-bar"> <div class="container"> <nav> <ul> <li><a href="#">Hogares</a></li> <li><a href="#">Negocios</a></li> <li><a href="#">Grandes Empresas</a></li> <li><a href="#">Smart Cities</a></li> <li><a href="#">Sostenibilidad</a></li> </ul> </nav> <div class="header-top-right"> <a href="#">ES <span class="icon-placeholder">▼</span></a> <a href="#">Mi Movistar <span class="icon-placeholder">👤</span></a> </div> </div> </div>
     <header class="main-header"> <div class="container"> <a href="index.html" class="logo"> <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/79/Telef%C3%B3nica_2021_logo.svg/2560px-Telef%C3%B3nica_2021_logo.svg.png" alt="Logotipo de Telefónica"> </a> <nav> <ul>
         <li><a href="fibra-movil.html" class="active">Fibra y Móvil</a></li> 
@@ -737,5 +737,26 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 });
 </script>
+
+<script type='text/javascript'>
+	function initEmbeddedMessaging() {
+		try {
+			embeddedservice_bootstrap.settings.language = 'en_US'; // For example, enter 'en' or 'en-US'
+
+			embeddedservice_bootstrap.init(
+				'00DHu00000ysznQ',
+				'SDO_Messaging_for_Web',
+				'https://storm-a3bbf320cc2069.my.site.com/ESWSDOMessagingforWeb1772422140181',
+				{
+					scrt2URL: 'https://storm-a3bbf320cc2069.my.salesforce-scrt.com'
+				}
+			);
+		} catch (err) {
+			console.error('Error loading Embedded Messaging: ', err);
+		}
+	};
+</script>
+<script type='text/javascript' src='https://storm-a3bbf320cc2069.my.site.com/ESWSDOMessagingforWeb1772422140181/assets/js/bootstrap.min.js' onload='initEmbeddedMessaging()'></script>
+
 </body>
 </html>

@@ -132,9 +132,9 @@ function cardRenderer(attributes) {
       const path = window.location.pathname;
       console.log('Current path:', path);
       
-      if (path === '/telefonica-web-demo/fibra-movil.html') return 'fibra-mobil';
-      if (path === '/telefonica-web-demo/smart-home.html') return 'smart-home';
-      if (path === '/telefonica-web-demo/television.html') return 'television';
+      if (path === '/fibra-movil.html') return 'fibra-mobil';
+      if (path === '/smart-home.html') return 'smart-home';
+      if (path === '/television.html') return 'television';
       
       // Fallback: extraer nombre del archivo sin extensión
       const fileName = path.split('/').pop();
@@ -150,7 +150,7 @@ function cardRenderer(attributes) {
       {
         name: 'fibra-movil Product Page',
         isMatch: () => {
-          const isMatch = window.location.pathname === '/telefonica-web-demo/fibra-movil.html';
+          const isMatch = window.location.pathname === '/fibra-movil.html';
           console.log('Checking fibra-movil page match:', isMatch);
           return isMatch;
         },
@@ -167,7 +167,7 @@ function cardRenderer(attributes) {
           if (event.interaction!=null && event.interaction!=undefined) {
               //if (event.interaction.name == "Homepage") {
                   console.log('Asking Personalization');
-                  SalesforceInteractions.Personalization.fetch(["TelefonicaPerso"]).then(personalizationResponse => {
+                  SalesforceInteractions.Personalization.fetch(["MyCompanyPerso"]).then(personalizationResponse => {
                       console.log(personalizationResponse);
                       cardRenderer(personalizationResponse.personalizations[0].attributes);
                   });
