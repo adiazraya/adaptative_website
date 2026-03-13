@@ -757,9 +757,19 @@ document.addEventListener('DOMContentLoaded', function () {
         
         var attributes = {
             embeddedServiceDeployment: 'ESWSDOMessagingforWeb1772422140181',
-            conversationId: event.detail.conversationId
+            conversationId: event.detail.conversationId || 'n/a'
+            // logging the event type
+            eventType: event.type || 'n/a'
+            // logging the event target
+            eventTarget: event.target || 'n/a'
+            // logging the event currentTarget
+            eventCurrentTarget: event.currentTarget || 'n/a'
+            // logging the event relatedTarget
+            eventRelatedTarget: event.relatedTarget || 'n/a'
+            // logging the event timeStamp
+            eventTimeStamp: event.timeStamp || 'n/a'
         }
-        console.log('attributes se ha disparado correctamente', attributes);
+        console.log('attributes se ha disparado correctamente', attributes, event.type, event.target, event.currentTarget, event.relatedTarget, event.timeStamp);
         
         addMiawEventListeners('onEmbeddedMessagingButtonClicked', 'agent-click', 'agentEngagement', attributes)
         addMiawEventListeners('onEmbeddedMessagingConversationStarted', 'agent-conversation-started', 'agentEngagement', attributes)
