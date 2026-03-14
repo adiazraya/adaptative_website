@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans | Personal Loans | Banking</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --slate: #475569;
+            --sky: #0ea5e9;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --radius: 16px;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--navy); background: var(--bg); line-height: 1.6; }
+        .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+        .logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--navy); text-decoration: none; }
+        .nav { display: flex; gap: 2rem; }
+        .nav a { color: var(--slate); font-weight: 500; text-decoration: none; }
+        .nav a:hover, .nav a.active { color: var(--sky); }
+
+        .breadcrumb { padding: 1rem 0; font-size: 0.9rem; color: var(--slate); }
+        .breadcrumb a { color: var(--sky); text-decoration: none; }
+
+        .page-hero { padding: 2rem 0; }
+        .page-hero h1 { font-family: 'Outfit', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: 0.5rem; }
+        .page-hero p { color: var(--slate); font-size: 1.05rem; }
+
+        .category-block { margin-bottom: 3rem; }
+        .category-block h2 { font-family: 'Outfit', sans-serif; font-size: 1.35rem; font-weight: 600; color: var(--navy); margin-bottom: 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--sky); }
+        .loans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+        .loan-item {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .loan-item:hover { transform: translateY(-2px); box-shadow: 0 12px 24px -8px rgba(0,0,0,0.12); }
+        .loan-item-img { height: 160px; background-size: cover; background-position: center; }
+        .loan-item-body { padding: 1.25rem; }
+        .loan-item h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.4rem; }
+        .loan-item p { font-size: 0.9rem; color: var(--slate); }
+        .footer { background: var(--navy); color: var(--white); padding: 2rem 0; margin-top: 3rem; text-align: center; font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Banking</a>
+            <nav class="nav">
+                <a href="index.html">Products</a>
+                <a href="cards.html">Cards</a>
+                <a href="accounts.html">Accounts</a>
+                <a href="loans.html" class="active">Loans</a>
+                <a href="mortgages.html">Mortgages</a>
+                <a href="wealth.html">Wealth</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        <nav class="breadcrumb"><a href="../index.html">Home</a> / <a href="index.html">Banking</a> / Loans</nav>
+        <section class="page-hero">
+            <h1>Loans</h1>
+            <p>Personal loans and lines of credit to fund projects, consolidate debt, or cover large expenses.</p>
+        </section>
+
+        <section class="category-block">
+            <h2>Personal loans</h2>
+            <div class="loans-grid">
+                <article class="loan-item">
+                    <div class="loan-item-img" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=500');"></div>
+                    <div class="loan-item-body">
+                        <h3>Personal Loan</h3>
+                        <p>Fixed-rate unsecured loans for any purpose. Quick approval and flexible terms.</p>
+                    </div>
+                </article>
+                <article class="loan-item">
+                    <div class="loan-item-img" style="background-image: url('https://images.unsplash.com/photo-1554224154-22dec7ec8818?w=500');"></div>
+                    <div class="loan-item-body">
+                        <h3>Personal Line of Credit</h3>
+                        <p>Revolving credit when you need it. Draw and repay on your schedule with variable rate.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </div>
+
+    <footer class="footer">
+        <div class="container">Banking — Loans. Personal loans classification.</div>
+    </footer>
+</body>
+</html>

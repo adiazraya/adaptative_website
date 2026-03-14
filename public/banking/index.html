@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Products | Your Bank</title>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --navy: #0f172a;
+            --navy-light: #1e293b;
+            --slate: #475569;
+            --sky: #0ea5e9;
+            --sky-light: #38bdf8;
+            --emerald: #10b981;
+            --bg: #f8fafc;
+            --white: #ffffff;
+            --radius: 16px;
+            --shadow: 0 4px 6px -1px rgba(0,0,0,0.08), 0 2px 4px -2px rgba(0,0,0,0.06);
+            --shadow-hover: 0 20px 25px -5px rgba(0,0,0,0.08), 0 8px 10px -6px rgba(0,0,0,0.04);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; color: var(--navy); background: var(--bg); line-height: 1.6; }
+        .container { width: 92%; max-width: 1200px; margin: 0 auto; }
+
+        .header {
+            background: var(--white);
+            border-bottom: 1px solid #e2e8f0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 0;
+        }
+        .logo { font-family: 'Outfit', sans-serif; font-weight: 700; font-size: 1.35rem; color: var(--navy); }
+        .nav { display: flex; gap: 2rem; }
+        .nav a { color: var(--slate); font-weight: 500; text-decoration: none; transition: color 0.2s; }
+        .nav a:hover, .nav a.active { color: var(--sky); }
+
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            color: var(--white);
+            padding: 4rem 0;
+            text-align: center;
+        }
+        .hero h1 { font-family: 'Outfit', sans-serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; margin-bottom: 0.75rem; }
+        .hero p { font-size: 1.15rem; opacity: 0.9; max-width: 560px; margin: 0 auto; }
+
+        .breadcrumb {
+            padding: 1rem 0;
+            font-size: 0.9rem;
+            color: var(--slate);
+        }
+        .breadcrumb a { color: var(--sky); text-decoration: none; }
+        .breadcrumb a:hover { text-decoration: underline; }
+
+        .section-title { font-family: 'Outfit', sans-serif; font-size: 1.75rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--navy); }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.5rem;
+            padding: 2rem 0 4rem;
+        }
+        .product-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+        .product-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+        .product-card-img {
+            height: 180px;
+            background-size: cover;
+            background-position: center;
+        }
+        .product-card-body { padding: 1.5rem; }
+        .product-card h3 { font-family: 'Outfit', sans-serif; font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem; color: var(--navy); }
+        .product-card p { font-size: 0.95rem; color: var(--slate); margin-bottom: 1rem; }
+        .product-card .link-text { font-weight: 600; color: var(--sky); font-size: 0.95rem; }
+        .product-card:hover .link-text { color: var(--sky-light); }
+
+        .footer {
+            background: var(--navy);
+            color: var(--white);
+            padding: 2rem 0;
+            margin-top: 3rem;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Banking</a>
+            <nav class="nav">
+                <a href="index.html" class="active">Products</a>
+                <a href="cards.html">Cards</a>
+                <a href="accounts.html">Accounts</a>
+                <a href="loans.html">Loans</a>
+                <a href="mortgages.html">Mortgages</a>
+                <a href="wealth.html">Wealth</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Banking Products</h1>
+            <p>Explore our range of accounts, cards, loans, mortgages and wealth solutions. Find the right product for you.</p>
+        </div>
+    </section>
+
+    <div class="container">
+        <nav class="breadcrumb"><a href="../index.html">Home</a> / Banking</nav>
+        <h2 class="section-title">Product categories</h2>
+        <div class="products-grid">
+            <a href="cards.html" class="product-card">
+                <div class="product-card-img" style="background-image: url('https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600');"></div>
+                <div class="product-card-body">
+                    <h3>Cards</h3>
+                    <p>Credit and debit cards for everyday spending, travel rewards, and business.</p>
+                    <span class="link-text">View cards →</span>
+                </div>
+            </a>
+            <a href="accounts.html" class="product-card">
+                <div class="product-card-img" style="background-image: url('https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600');"></div>
+                <div class="product-card-body">
+                    <h3>Accounts</h3>
+                    <p>Checking and savings accounts for individuals, businesses, and families.</p>
+                    <span class="link-text">View accounts →</span>
+                </div>
+            </a>
+            <a href="loans.html" class="product-card">
+                <div class="product-card-img" style="background-image: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?w=600');"></div>
+                <div class="product-card-body">
+                    <h3>Loans</h3>
+                    <p>Personal loans and lines of credit for your goals.</p>
+                    <span class="link-text">View loans →</span>
+                </div>
+            </a>
+            <a href="mortgages.html" class="product-card">
+                <div class="product-card-img" style="background-image: url('https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=600');"></div>
+                <div class="product-card-body">
+                    <h3>Mortgages</h3>
+                    <p>Residential mortgages and home equity solutions.</p>
+                    <span class="link-text">View mortgages →</span>
+                </div>
+            </a>
+            <a href="wealth.html" class="product-card">
+                <div class="product-card-img" style="background-image: url('https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600');"></div>
+                <div class="product-card-body">
+                    <h3>Wealth</h3>
+                    <p>Investments, private wealth and advisory services.</p>
+                    <span class="link-text">View wealth →</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">Banking Products — Demo. Classification follows standard banking categories.</div>
+    </footer>
+</body>
+</html>
