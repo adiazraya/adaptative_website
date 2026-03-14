@@ -21,6 +21,20 @@ function checkEnv() {
     return missing;
 }
 
+async function parseJsonResponse(response, label) {
+    const text = await response.text();
+    if (!text || text.trim() === '') {
+        console.error(`[TRACK] ${label} empty body`, { status: response.status });
+        throw new Error(`${label}: empty response (status ${response.status})`);
+    }
+    try {
+        return JSON.parse(text);
+    } catch (e) {
+        console.error(`[TRACK] ${label} invalid JSON`, { status: response.status, bodyPreview: text.slice(0, 200) });
+        throw new Error(`${label}: invalid JSON (status ${response.status}) - ${text.slice(0, 100)}`);
+    }
+}
+
 async function getSalesforceToken() {
     console.log('[TRACK] getSalesforceToken() called');
     const url = `${process.env.SF_INSTANCE_URL}/services/oauth2/token`;
@@ -33,7 +47,7 @@ async function getSalesforceToken() {
             'client_secret': process.env.SF_CLIENT_SECRET
         })
     });
-    const data = await response.json();
+    const data = await parseJsonResponse(response, 'Token');
     if (data.error) {
         console.error('[TRACK] Token error', data);
         throw new Error(data.error_description || data.error || 'Token request failed');
@@ -58,7 +72,7 @@ async function startAgentSession() {
             "bypassUser": true
         })
     });
-    const data = await response.json();
+    const data = await parseJsonResponse(response, 'Session');
     if (!response.ok || data.error) {
         console.error('[TRACK] Session error', { status: response.status, body: data });
         throw new Error(data.message || data.error || `Session API ${response.status}`);
@@ -126,7 +140,7 @@ app.post('/message', async (req, res) => {
             },
             body: JSON.stringify({ "message": { "sequenceId": messageSequence, "type": "Text", "text": userMessage } })
         });
-        const data = await response.json();
+        const data = await parseJsonResponse(response, 'Message');
         if (!response.ok) {
             console.error('[TRACK] POST /message API error', { status: response.status, body: data });
             return res.status(500).json({ error: 'Agent API error', details: data });
