@@ -76,6 +76,10 @@ app.post('/message', async (req, res) => {
     console.log('[TRACK] POST /message', { body: req.body, sequenceId: messageSequence });
     try {
         const userMessage = req.body.message;
+        if (!sessionId || !accessToken) {
+            console.error('[TRACK] POST /message missing session or token', { hasSession: !!sessionId, hasToken: !!accessToken });
+            return res.status(500).json({ error: 'Session not initialized. Call /init first.' });
+        }
         const response = await fetch(`https://api.salesforce.com/einstein/ai-agent/v1/sessions/${sessionId}/messages`, {
             method: 'POST',
             headers: {
@@ -86,6 +90,10 @@ app.post('/message', async (req, res) => {
             body: JSON.stringify({ "message": { "sequenceId": messageSequence, "type": "Text", "text": userMessage } })
         });
         const data = await response.json();
+        if (!response.ok) {
+            console.error('[TRACK] POST /message API error', { status: response.status, body: data });
+            return res.status(500).json({ error: 'Agent API error', details: data });
+        }
         const reply = data.messages?.[0]?.message ?? '';
         console.log('[TRACK] POST /message response', { sequenceId: messageSequence, replyLength: reply?.length ?? 0, replyPreview: reply?.slice(0, 80) });
         res.json({ response: reply });
