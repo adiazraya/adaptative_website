@@ -17,9 +17,16 @@ let accessToken = '';
 let sessionId = '';
 let messageSequence = 1;
 
+function checkEnv() {
+    const required = ['SF_INSTANCE_URL', 'SF_CLIENT_ID', 'SF_CLIENT_SECRET', 'AGENT_ID'];
+    const missing = required.filter((k) => !process.env[k]);
+    return missing;
+}
+
 async function getSalesforceToken() {
     console.log('[TRACK] getSalesforceToken() called');
-    const response = await fetch(`${process.env.SF_INSTANCE_URL}/services/oauth2/token`, {
+    const url = `${process.env.SF_INSTANCE_URL}/services/oauth2/token`;
+    const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
         body: new URLSearchParams({
@@ -29,6 +36,10 @@ async function getSalesforceToken() {
         })
     });
     const data = await response.json();
+    if (data.error) {
+        console.error('[TRACK] Token error', data);
+        throw new Error(data.error_description || data.error || 'Token request failed');
+    }
     accessToken = data.access_token;
     console.log('[TRACK] Token received', accessToken);
     return accessToken;
@@ -50,25 +61,53 @@ async function startAgentSession() {
         })
     });
     const data = await response.json();
+    if (!response.ok || data.error) {
+        console.error('[TRACK] Session error', { status: response.status, body: data });
+        throw new Error(data.message || data.error || `Session API ${response.status}`);
+    }
     sessionId = data.sessionId;
     var message = "";
-    if (data.messages.length > 0) {
+    if (data.messages && data.messages.length > 0) {
         message = data.messages[0].message;
     }
     console.log('[TRACK] Session started', { sessionId: sessionId || '(empty)', messageLength: message?.length ?? 0 });
     return message;
 }
 
+app.get('/health', (req, res) => {
+    const missing = checkEnv();
+    res.json({
+        ok: missing.length === 0,
+        env: {
+            SF_INSTANCE_URL: !!process.env.SF_INSTANCE_URL,
+            SF_CLIENT_ID: !!process.env.SF_CLIENT_ID,
+            SF_CLIENT_SECRET: !!process.env.SF_CLIENT_SECRET,
+            AGENT_ID: !!process.env.AGENT_ID
+        },
+        missing
+    });
+});
+
 app.get('/init', async (req, res) => {
     console.log('[TRACK] GET /init requested');
     try {
+        const missing = checkEnv();
+        if (missing.length > 0) {
+            console.error('[TRACK] GET /init missing env', missing);
+            return res.status(500).json({
+                error: 'Missing Heroku config vars',
+                missing,
+                hint: 'Run: heroku config:set SF_INSTANCE_URL=... SF_CLIENT_ID=... SF_CLIENT_SECRET=... AGENT_ID=... -a webcustomisedbyagentforce'
+            });
+        }
         await getSalesforceToken();
         const message = await startAgentSession();
         console.log('[TRACK] GET /init success');
         res.json({ message: message });
     } catch (error) {
-        console.error('[TRACK] GET /init error', error?.message ?? error);
-        res.status(500).json({ error: 'Error initializing session' });
+        const msg = error?.message ?? String(error);
+        console.error('[TRACK] GET /init error', msg);
+        res.status(500).json({ error: 'Error initializing session', details: msg });
     }
 });
 
@@ -99,8 +138,9 @@ app.post('/message', async (req, res) => {
         res.json({ response: reply });
         messageSequence++;
     } catch (error) {
-        console.error('[TRACK] POST /message error', error?.message ?? error);
-        res.status(500).json({ error: 'Error sending message' });
+        const msg = error?.message ?? String(error);
+        console.error('[TRACK] POST /message error', msg);
+        res.status(500).json({ error: 'Error sending message', details: msg });
     }
 });
 
