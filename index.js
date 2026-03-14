@@ -1,17 +1,15 @@
 // server.js
 const express = require('express');
-const bodyParser = require('body-parser');
+const path = require('path');
 
 const app = express();
 const port = process.env.PORT || 8080;
-const path = require('path');
-
-// Serve static files
-app.use(express.static(path.join(__dirname, 'public')));
 
 require('dotenv').config();
 
-app.use(bodyParser.json());
+// Serve static files
+app.use(express.static(path.join(__dirname, 'public')));
+app.use(express.json());
 
 let accessToken = '';
 let sessionId = '';
