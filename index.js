@@ -60,8 +60,8 @@ async function getSalesforceToken() {
 
 async function startAgentSession() {
     console.log('[TRACK] startAgentSession() called');
-    const baseUrl = process.env.SF_INSTANCE_URL.replace(/\/$/, '');
-    const sessionUrl = `${baseUrl}/api/v1/agents/${process.env.AGENT_ID}/sessions`;
+    const instanceUrl = process.env.SF_INSTANCE_URL.replace(/\/$/, '');
+    const sessionUrl = `https://api.salesforce.com/einstein/ai-agent/v1/agents/${process.env.AGENT_ID}/sessions`;
     const response = await fetch(sessionUrl, {
         method: 'POST',
         headers: {
@@ -70,6 +70,9 @@ async function startAgentSession() {
         },
         body: JSON.stringify({
             externalSessionKey: crypto.randomUUID(),
+            instanceConfig: { endpoint: instanceUrl + '/' },
+            featureSupport: 'Sync',
+            streamingCapabilities: { chunkTypes: ['Text'] },
             bypassUser: true
         })
     });
@@ -132,8 +135,7 @@ app.post('/message', async (req, res) => {
             console.error('[TRACK] POST /message missing session or token', { hasSession: !!sessionId, hasToken: !!accessToken });
             return res.status(500).json({ error: 'Session not initialized. Call /init first.' });
         }
-        const baseUrl = process.env.SF_INSTANCE_URL.replace(/\/$/, '');
-        const messageUrl = `${baseUrl}/api/v1/sessions/${sessionId}/messages`;
+        const messageUrl = `https://api.salesforce.com/einstein/ai-agent/v1/sessions/${sessionId}/messages`;
         const response = await fetch(messageUrl, {
             method: 'POST',
             headers: {
