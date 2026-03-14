@@ -1,6 +1,7 @@
 // server.js
 const express = require('express');
 const path = require('path');
+const crypto = require('crypto');
 
 const app = express();
 const port = process.env.PORT || 8080;
@@ -59,17 +60,17 @@ async function getSalesforceToken() {
 
 async function startAgentSession() {
     console.log('[TRACK] startAgentSession() called');
-    const response = await fetch(`https://api.salesforce.com/einstein/ai-agent/v1/agents/${process.env.AGENT_ID}/sessions`, {
+    const baseUrl = process.env.SF_INSTANCE_URL.replace(/\/$/, '');
+    const sessionUrl = `${baseUrl}/api/v1/agents/${process.env.AGENT_ID}/sessions`;
+    const response = await fetch(sessionUrl, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${accessToken}`
         },
         body: JSON.stringify({
-            "externalSessionKey": "0x000001",
-            "instanceConfig": { "endpoint": process.env.SF_INSTANCE_URL },
-            "streamingCapabilities": { "chunkTypes": ["Text"] },
-            "bypassUser": true
+            externalSessionKey: crypto.randomUUID(),
+            bypassUser: true
         })
     });
     const data = await parseJsonResponse(response, 'Session');
@@ -131,14 +132,16 @@ app.post('/message', async (req, res) => {
             console.error('[TRACK] POST /message missing session or token', { hasSession: !!sessionId, hasToken: !!accessToken });
             return res.status(500).json({ error: 'Session not initialized. Call /init first.' });
         }
-        const response = await fetch(`https://api.salesforce.com/einstein/ai-agent/v1/sessions/${sessionId}/messages`, {
+        const baseUrl = process.env.SF_INSTANCE_URL.replace(/\/$/, '');
+        const messageUrl = `${baseUrl}/api/v1/sessions/${sessionId}/messages`;
+        const response = await fetch(messageUrl, {
             method: 'POST',
             headers: {
                 'Accept': 'application/json',
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${accessToken}`
             },
-            body: JSON.stringify({ "message": { "sequenceId": messageSequence, "type": "Text", "text": userMessage } })
+            body: JSON.stringify({ message: { sequenceId: messageSequence, type: 'Text', text: userMessage } })
         });
         const data = await parseJsonResponse(response, 'Message');
         if (!response.ok) {
