@@ -657,16 +657,23 @@
         const data = await res.json();
         
         var response = data.response;
-        console.log("response:", response);
-        if (typeof response === 'string') {
-          console.log("response is string");
-          try {
-            var parsed = JSON.parse(response);
-            if (parsed && typeof parsed.text === 'string') response = parsed.text;
-          } catch (e) {}
+        // Extract .text from agent JSON (response may be string or already object)
+        if (response != null) {
+          if (typeof response === 'object' && typeof response.text === 'string') {
+            response = response.text;
+          } else if (typeof response === 'string') {
+            var raw = response.trim();
+            if (raw.charAt(0) === '{') {
+              try {
+                var parsed = JSON.parse(raw);
+                if (parsed && typeof parsed.text === 'string') response = parsed.text;
+              } catch (e) {
+                console.warn('JSON parse failed for response:', e.message);
+              }
+            }
+          }
         }
-        // show the type of response
-        console.log("type of response:", typeof response);
+        if (typeof response !== 'string') response = response ? String(response) : '';
         const handleMessage = handleLocalCommand(msg);
         response = response + " " + handleMessage;
         hideTypingIndicator();
