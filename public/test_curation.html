@@ -690,6 +690,7 @@
           }
           return { text: val ? String(val) : '', option: null };
         }
+        console.log("response before extracted:", response);
         var extracted = extractTextAndOption(response);
         response = extracted.text;
         firstOption = extracted.option;
