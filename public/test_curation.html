@@ -672,7 +672,10 @@
             return { text: text, option: opt, products: products };
           }
           if (typeof val === 'string') {
-            var raw = val.trim().replace(/\uFEFF/g, ''); // strip BOM anywhere (position 1 error)
+            var raw = val.trim()
+              .replace(/[\uFEFF\u200B\u200C\u200D\u2060]/g, '') // BOM + zero-width chars
+              .replace(/\r\n?|\n/g, '\n') // normalize line endings
+              .trim();
             if (raw.charAt(0) === '{') {
               try {
                 var parsed = JSON.parse(raw);
@@ -690,6 +693,9 @@
                   return extractTextAndOption(parsed);
                 } catch (e2) {
                   console.warn('JSON parse failed for response:', e2.message);
+                  if (raw.length >= 2) {
+                    console.warn('First 2 chars code: ', raw.charCodeAt(0), raw.charCodeAt(1), raw.substring(0, 50));
+                  }
                 }
               }
             }
