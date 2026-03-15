@@ -657,6 +657,7 @@
         const data = await res.json();
         
         var response = data.response;
+        console.log("response", response);
         if (typeof response === 'string') {
           try {
             var parsed = JSON.parse(response);
