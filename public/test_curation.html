@@ -723,7 +723,7 @@
           response = response + '\n\nOption: ' + firstOption.name;
         }
         if (typeof response !== 'string') response = response ? String(response) : '';
-        const handleMessage = handleLocalCommand(msg);
+        const handleMessage = handleLocalCommand(msg, response);
         response = response + " " + handleMessage;
         hideTypingIndicator();
         appendMessage(response);
@@ -763,31 +763,35 @@
       }
     }
 
-    function handleLocalCommand(text) {
-      const lowerText = text.toLowerCase();
+    function productIdToFolder(id) {
+      if (!id || typeof id !== 'string') return null;
+      var prefix = id.split('-')[0];
+      if (prefix === 'CHK' || prefix === 'SAV') return 'accounts';
+      if (prefix === 'CC') return 'cards';
+      if (prefix === 'LN') return 'loans';
+      if (prefix === 'MTG') return 'mortgages';
+      if (prefix === 'WLT') return 'wealth';
+      return null;
+    }
+
+    function handleLocalCommand(text, responseText) {
       var iframe = document.getElementById("webFrame");
-      console.log("curation " + iframe);
-      if (lowerText.includes("inicio") || lowerText.includes("home")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/index.html?utm_campaign=curation";
-        return "Volviendo a la página de inicio...";
-      } else if (lowerText.includes("fibra") || lowerText.includes("internet")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/fibra-movil.html?utm_campaign=curation";
-        return "\nTe llevo a la sección de fibra ópica...";
-      } else if (lowerText.includes("televisio") || lowerText.includes("tele")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/television.html?utm_campaign=curation";
-        return "\nAccediendo a la información de nuestras ofertas de Televisión...";
-      } else if (lowerText.includes("smart") || lowerText.includes("inteligente") || lowerText.includes("hogar")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/smart-home.html?utm_campaign=curation";
-        return "\nTe llego a la sección de Smart Home...";
-      } else if (lowerText.includes("ciber") || lowerText.includes("seguridad")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/ciberseguridad.html";
-        return "\nAplicando personalización visual a la página...";
-      } else if (lowerText.includes("ayuda") || lowerText.includes("help")) {
-        iframe.src = "https://arturoaliaga.github.io/telefonica-web-demo/smart-home.html";
-        return "Puedo ayudarte a navegar y personalizar la web. Prueba: 'resalta el menú', 'ir a productos', 'personaliza el tema' o 'muéstrame el contacto'.";
-      } else {
-        return "Entiendo tu solicitud. ¿En qué más puedo ayudarte? Puedo navegar, resaltar elementos y personalizar la experiencia.";
+      var lowerText = (text || '').toLowerCase();
+
+      if (responseText && responseText.indexOf('Products:') !== -1) {
+        var match = responseText.match(/id:\s*([A-Za-z]+-[A-Za-z]+-\d+)/);
+        if (match) {
+          var firstId = match[1];
+          var folder = productIdToFolder(firstId);
+          if (folder) {
+            var base = window.location.origin;
+            iframe.src = base + '/banking/' + folder + '/' + firstId + '.html';
+            return "\nMostrando el primer producto recomendado.";
+          }
+        }
       }
+
+      
     }
 
     // Enviar mensaje con Enter
