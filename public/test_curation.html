@@ -671,20 +671,25 @@
             return { text: text, option: opt, products: products };
           }
           if (typeof val === 'string') {
-            var raw = val.trim();
+            var raw = val.trim().replace(/^\uFEFF/, ''); // strip BOM
             if (raw.charAt(0) === '{') {
               try {
-                var firstBrace = raw.indexOf('{');
-                var depth = 0;
-                var end = firstBrace;
-                for (var i = firstBrace; i < raw.length; i++) {
-                  if (raw[i] === '{') depth++;
-                  if (raw[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
-                }
-                var parsed = JSON.parse(raw.substring(firstBrace, end + 1));
+                var parsed = JSON.parse(raw);
                 return extractTextAndOption(parsed);
-              } catch (e) {
-                console.warn('JSON parse failed for response:', e.message);
+              } catch (e1) {
+                try {
+                  var firstBrace = raw.indexOf('{');
+                  var depth = 0;
+                  var end = firstBrace;
+                  for (var i = firstBrace; i < raw.length; i++) {
+                    if (raw[i] === '{') depth++;
+                    else if (raw[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
+                  }
+                  var parsed = JSON.parse(raw.substring(firstBrace, end + 1));
+                  return extractTextAndOption(parsed);
+                } catch (e2) {
+                  console.warn('JSON parse failed for response:', e2.message);
+                }
               }
             }
             return { text: val, option: null, products: null };
