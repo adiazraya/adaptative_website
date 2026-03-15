@@ -693,15 +693,13 @@
         }
         function formatProductsList(products) {
           if (!products || products.length === 0) return '';
-          var lines = [];
-          products.forEach(function (p) {
-            var name = (p && p.name) ? p.name : '—';
-            var parts = [name];
-            if (p.price != null && p.price !== '') parts.push('Price: ' + p.price);
-            if (p.rating != null && p.rating !== '') parts.push('Rating: ' + p.rating + '★');
-            lines.push('\t• ' + parts.join(' · '));
+          var parts = ['Products:'];
+          products.forEach(function (p, i) {
+            if (i > 0) parts.push('  ---');
+            parts.push('  id: ' + (p && p.id ? p.id : '—'));
+            parts.push('  name: ' + (p && p.name ? p.name : '—'));
           });
-          return '\n\n' + lines.join('\n');
+          return '\n\n' + parts.join('\n');
         }
         console.log("response before extracted:", response);
         var extracted = extractTextAndOption(response);
