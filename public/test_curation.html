@@ -657,30 +657,44 @@
         const data = await res.json();
         
         var response = data.response;
-        var messagetoberesponded = '';
-        console.log("response raw:", response);
-        // Extract .text from agent JSON (response may be string or already object)
-        if (response != null) {
-          if (typeof response === 'object' && typeof response.text === 'string') {
-            console.log("response is object and has text");
-            console.log("response.text raw:", response.text);
-            response = response.text;
-          } else if (typeof response === 'string') {
-            console.log("response is string");
-            console.log("response raw no trimmed:--------", response,"--------------------------------");
-            var raw = response.trim();
-            console.log("rawtrimmed:", raw);
-            console.log("raw.charAt(0):", raw.charAt(0));
+        var firstOption = null;
+        // Extract .text and first option from agent response (multiple formats supported)
+        function extractTextAndOption(val) {
+          if (val == null) return { text: '', option: null };
+          if (typeof val === 'object') {
+            var prompt = val.result && val.result.output && val.result.output.promptResponse
+              ? val.result.output.promptResponse
+              : val;
+            var text = typeof prompt.text === 'string' ? prompt.text : '';
+            var opt = Array.isArray(prompt.options) && prompt.options.length > 0 ? prompt.options[0] : null;
+            return { text: text, option: opt };
+          }
+          if (typeof val === 'string') {
+            var raw = val.trim();
             if (raw.charAt(0) === '{') {
               try {
-                var parsed = JSON.parse(raw); 
-                console.log("parsed:------", parsed);
-                if (parsed && typeof parsed.text === 'string') response = parsed.text;
+                var firstBrace = raw.indexOf('{');
+                var end = raw.indexOf('}', firstBrace);
+                var depth = 0;
+                for (var i = firstBrace; i < raw.length; i++) {
+                  if (raw[i] === '{') depth++;
+                  if (raw[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
+                }
+                var parsed = JSON.parse(raw.substring(firstBrace, end + 1));
+                return extractTextAndOption(parsed);
               } catch (e) {
                 console.warn('JSON parse failed for response:', e.message);
               }
             }
+            return { text: val, option: null };
           }
+          return { text: val ? String(val) : '', option: null };
+        }
+        var extracted = extractTextAndOption(response);
+        response = extracted.text;
+        firstOption = extracted.option;
+        if (firstOption && firstOption.name) {
+          response = response + '\n\nOption: ' + firstOption.name;
         }
         if (typeof response !== 'string') response = response ? String(response) : '';
         const handleMessage = handleLocalCommand(msg);
