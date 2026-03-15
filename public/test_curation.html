@@ -658,24 +658,25 @@
         
         var response = data.response;
         var firstOption = null;
-        // Extract .text and first option from agent response (multiple formats supported)
+        // Extract .text, first option, and curation products from agent response (multiple formats supported)
         function extractTextAndOption(val) {
-          if (val == null) return { text: '', option: null };
+          if (val == null) return { text: '', option: null, products: null };
           if (typeof val === 'object') {
             var prompt = val.result && val.result.output && val.result.output.promptResponse
               ? val.result.output.promptResponse
               : val;
             var text = typeof prompt.text === 'string' ? prompt.text : '';
             var opt = Array.isArray(prompt.options) && prompt.options.length > 0 ? prompt.options[0] : null;
-            return { text: text, option: opt };
+            var products = prompt.curation && Array.isArray(prompt.curation.products) ? prompt.curation.products : null;
+            return { text: text, option: opt, products: products };
           }
           if (typeof val === 'string') {
             var raw = val.trim();
             if (raw.charAt(0) === '{') {
               try {
                 var firstBrace = raw.indexOf('{');
-                var end = raw.indexOf('}', firstBrace);
                 var depth = 0;
+                var end = firstBrace;
                 for (var i = firstBrace; i < raw.length; i++) {
                   if (raw[i] === '{') depth++;
                   if (raw[i] === '}') { depth--; if (depth === 0) { end = i; break; } }
@@ -686,15 +687,29 @@
                 console.warn('JSON parse failed for response:', e.message);
               }
             }
-            return { text: val, option: null };
+            return { text: val, option: null, products: null };
           }
-          return { text: val ? String(val) : '', option: null };
+          return { text: val ? String(val) : '', option: null, products: null };
+        }
+        function formatProductsList(products) {
+          if (!products || products.length === 0) return '';
+          var lines = [];
+          products.forEach(function (p) {
+            var name = (p && p.name) ? p.name : '—';
+            var parts = [name];
+            if (p.price != null && p.price !== '') parts.push('Price: ' + p.price);
+            if (p.rating != null && p.rating !== '') parts.push('Rating: ' + p.rating + '★');
+            lines.push('\t• ' + parts.join(' · '));
+          });
+          return '\n\n' + lines.join('\n');
         }
         console.log("response before extracted:", response);
         var extracted = extractTextAndOption(response);
         response = extracted.text;
         firstOption = extracted.option;
-        if (firstOption && firstOption.name) {
+        if (extracted.products && extracted.products.length > 0) {
+          response = response + formatProductsList(extracted.products);
+        } else if (firstOption && firstOption.name) {
           response = response + '\n\nOption: ' + firstOption.name;
         }
         if (typeof response !== 'string') response = response ? String(response) : '';
