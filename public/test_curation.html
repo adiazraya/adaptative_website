@@ -657,15 +657,20 @@
         const data = await res.json();
         
         var response = data.response;
+        console.log("response:", response);
         // Extract .text from agent JSON (response may be string or already object)
         if (response != null) {
           if (typeof response === 'object' && typeof response.text === 'string') {
+            console.log("response is object and has text");
+            console.log("response.text:", response.text);
             response = response.text;
           } else if (typeof response === 'string') {
+            console.log("response is string");
             var raw = response.trim();
+            console.log("raw:", raw);
             if (raw.charAt(0) === '{') {
               try {
-                var parsed = JSON.parse(raw);
+                var parsed = JSON.parse(raw); 
                 if (parsed && typeof parsed.text === 'string') response = parsed.text;
               } catch (e) {
                 console.warn('JSON parse failed for response:', e.message);
