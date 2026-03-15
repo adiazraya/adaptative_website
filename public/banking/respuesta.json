@@ -1,0 +1,42 @@
+{
+  "text": "Here are some suitable financial products from Cumulus Bank for managing your inherited wealth, focusing on high-yield savings and investment opportunities.",
+  "curation": {
+    "products": [
+      {
+        "id": "SAV-HY-3011",
+        "image": "https://s3.amazonaws.com/cumulusbank.com/accounts/default/images/large/SAVHY3011-0.jpg",
+        "name": "High-Yield Cumulus Savings",
+        "price": "$100.00",
+        "rating": 4.5
+      },
+      {
+        "id": "WLT-EST-9800",
+        "image": "https://s3.amazonaws.com/cumulusbank.com/wealth/default/images/large/WLTEST9800-0.jpg",
+        "name": "Legacy Trust & Estate Planning Services",
+        "price": "$10,000.00",
+        "rating": 4.7
+      },
+      {
+        "id": "WLT-ROB-9050",
+        "image": "https://s3.amazonaws.com/cumulusbank.com/wealth/default/images/large/WLTROB9050-0.jpg",
+        "name": "Automated Robo-Advisor Plus",
+        "price": "$500.00",
+        "rating": 4.6
+      },
+      {
+        "id": "WLT-PRV-9001",
+        "image": "https://s3.amazonaws.com/cumulusbank.com/wealth/default/images/large/WLTPRV90010.jpg",
+        "name": "Cumulus Private Wealth Portfolio",
+        "price": "$250,000.00",
+        "rating": 4.8
+      }
+    ]
+  },
+  "options": [
+    { "name": "Personal" },
+    { "name": "Business" }
+  ],
+  "template": [
+    { "name": "Recs" }
+  ]
+}

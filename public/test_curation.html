@@ -667,13 +667,15 @@
             response = response.text;
           } else if (typeof response === 'string') {
             console.log("response is string");
-            console.log("response raw:", response);
+            console.log("response raw no trimmed:--------", response,"--------------------------------");
             var raw = response.trim();
-            console.log("raw:", raw);
+            console.log("rawtrimmed:", raw);
+            console.log("raw.charAt(0):", raw.charAt(0));
             if (raw.charAt(0) === '{') {
               try {
                 var parsed = JSON.parse(raw); 
-                if (parsed && typeof parsed.text === 'string') messagetoberesponded = parsed.text;
+                console.log("parsed:------", parsed);
+                if (parsed && typeof parsed.text === 'string') response = parsed.text;
               } catch (e) {
                 console.warn('JSON parse failed for response:', e.message);
               }
@@ -684,7 +686,7 @@
         const handleMessage = handleLocalCommand(msg);
         response = response + " " + handleMessage;
         hideTypingIndicator();
-        appendMessage(messagetoberesponded);
+        appendMessage(response);
         
         // Procesar respuesta para web curation
         //webCurator.processResponse(response, msg);
