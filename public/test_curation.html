@@ -655,8 +655,8 @@
           body: JSON.stringify({ message: msg })
         });
         const data = await res.json();
-        
-        var response = data.response;
+        // Support both { response: payload } and payload at top level
+        var response = data.response != null ? data.response : (data.result ? data : null);
         var firstOption = null;
         // Extract .text, first option, and curation products from agent response (multiple formats supported)
         function extractTextAndOption(val) {
@@ -671,7 +671,7 @@
             return { text: text, option: opt, products: products };
           }
           if (typeof val === 'string') {
-            var raw = val.trim().replace(/^\uFEFF/, ''); // strip BOM
+            var raw = val.trim().replace(/\uFEFF/g, ''); // strip BOM anywhere (position 1 error)
             if (raw.charAt(0) === '{') {
               try {
                 var parsed = JSON.parse(raw);
