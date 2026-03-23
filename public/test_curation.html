@@ -140,10 +140,46 @@
 
     .agent-input {
       display: flex;
+      align-items: center;
       border-top: 1px solid #ccc;
       padding: 12px;
       background-color: #f9f9f9;
       gap: 8px;
+    }
+
+    .agent-input .agent-file-input {
+      position: absolute;
+      width: 0.1px;
+      height: 0.1px;
+      opacity: 0;
+      overflow: hidden;
+      z-index: -1;
+    }
+
+    .agent-input .attach-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: #fff;
+      color: #64748b;
+      cursor: pointer;
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+    }
+
+    .agent-input .attach-btn:hover {
+      color: #00bcd4;
+      border-color: #00bcd4;
+      background: #f0fdff;
+    }
+
+    .agent-input .attach-btn svg {
+      display: block;
     }
 
     .agent-input input {
@@ -277,7 +313,13 @@
     <div id="chat" class="agent-panel">
       <div id="chatMessages" class="agent-messages"></div>
       <div class="agent-input">
-        <input type="text" id="userInput" placeholder="Escribe tu solicitud...">
+        <input type="file" id="fileUpload" class="agent-file-input" multiple aria-hidden="true" tabindex="-1">
+        <label for="fileUpload" class="attach-btn" title="Adjuntar archivo" aria-label="Adjuntar archivo">
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+          </svg>
+        </label>
+        <input type="text" id="userInput" placeholder="Type your request...">
         <button onclick="sendMessage()">Enviar</button>
       </div>
     </div>
@@ -288,9 +330,19 @@
   <script>
     const chat = document.getElementById("chat");
     const input = document.getElementById("userInput");
+    const fileUpload = document.getElementById("fileUpload");
     const frame = document.getElementById("webFrame");
     const wrapper = document.getElementById("mainWrapper");
     const messagesContainer = document.getElementById('chatMessages');
+
+    if (fileUpload) {
+      fileUpload.addEventListener('change', function () {
+        if (!this.files || !this.files.length) return;
+        var names = Array.prototype.map.call(this.files, function (f) { return f.name; }).join(', ');
+        console.log('Archivos seleccionados:', names);
+        // Opcional: mostrar en el placeholder o adjuntar al mensaje cuando integres envío real
+      });
+    }
 
     // Sistema de Web Curation
     class WebCurator {
@@ -586,7 +638,7 @@
       
       const typingText = document.createElement('span');
       typingText.className = 'typing-text';
-      typingText.textContent = 'Agentforce está pensando';
+      typingText.textContent = 'Agentforce is thinking';
       
       const dotsContainer = document.createElement('div');
       dotsContainer.className = 'typing-dots';
@@ -627,13 +679,13 @@
         
         setTimeout(() => {
           hideTypingIndicator();
-          appendMessage(data.message || 'Agente Agentforce conectado y listo para ayudarte.');
+          appendMessage(data.message || 'Agent Agentforce is connected and ready to help you.');
         }, 800);
         
       } catch (e) {
         setTimeout(() => {
           hideTypingIndicator();
-          appendMessage("Agente conectado en modo demo. ¡Pregúntame sobre navegación, resaltado o personalización!");
+          appendMessage("Agent is connected in demo mode. Ask about the navigation or personalization!");
         }, 600);
       }
     }
@@ -786,7 +838,7 @@
           if (folder) {
             var base = window.location.origin;
             iframe.src = base + '/banking/' + folder + '/' + firstId + '.html';
-            return "\nMostrando el primer producto recomendado.";
+            return "\nShowing the first recommended product.";
           }
         }
       }
